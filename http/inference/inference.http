@@ -1,8 +1,8 @@
 # The four routes that do work: embed, rerank, tokenize, and the lever that hands the card back.
 #
 # WHAT THIS FILE DELIBERATELY DOES NOT DO: run a real inference. A non-empty /embed or /rerank builds
-# an engine on the GPU, and `.agents/conventions/common/gpu-lease.md` says the card is claimed
-# through a lease and never grabbed. A contract suite has to be runnable by anyone, at any time, in
+# an engine on the GPU, and `.agents/conventions/common/local-cpu-budget.md` (§ 3) says one GPU job
+# runs at a time. A contract suite has to be runnable by anyone, at any time, in
 # CI — so it exercises the routing, the validation and the refusals, and leaves the card alone. That
 # is a smaller claim than "the sidecar embeds correctly", and it is the honest one: the quality of an
 # embedding is measured by the benchmark, not asserted by a smoke test.
@@ -138,6 +138,6 @@ Content-Type: application/json
 
 ###
 # @uncovered 200 from a REAL /embed and /rerank — the answer that matters, and the one this suite
-#            must not ask for: it builds an engine on the GPU, and the card is taken through a lease
-#            (gpu-lease.md), never by a smoke test. Their correctness is the benchmark's subject.
+#            must not ask for: it builds an engine on the GPU, and the card is one GPU job at a time
+#            (local-cpu-budget.md § 3), never taken by a smoke test. Their correctness is the benchmark's subject.
 # @uncovered 503 / engine errors — reachable only once an engine exists to fail.
