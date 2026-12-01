@@ -12,8 +12,8 @@ The groups are the ones the source already uses.
 ## The one thing this suite will not do
 
 **It never runs a real inference.** A non-empty `/embed` or `/rerank` builds an engine on the GPU, and
-[`gpu-lease.md`](../.agents/conventions/common/gpu-lease.md) says the card is claimed through a lease
-and never grabbed — a suite that must be runnable by anyone, at any time, in CI, cannot take it. So the
+[`local-cpu-budget.md`](../.agents/conventions/common/local-cpu-budget.md) (§ 3) says one GPU job runs at a time,
+and a suite that must be runnable by anyone, at any time, in CI, cannot take it. So the
 suite exercises routing, validation, the body limit, the batch caps and the refusals, and leaves the
 card alone.
 

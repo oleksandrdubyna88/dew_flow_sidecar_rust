@@ -53,9 +53,10 @@ CI on ubuntu only — see the workflow's own comment before "fixing" that.
    path calls `clear_poison()` AND logs — the silent `let Ok(..) = lock() else { return }` skip is
    the named anti-pattern (`bookkeeping.rs` carries its incident).
 3. **The GPU is shared.** Anything that loads or runs a model competes with the rest of the family —
-   the lease rule is [.agents/conventions/common/gpu-lease.md](conventions/common/gpu-lease.md);
-   this process is usually the SERVER side of that story, but a test or script that drives it still
-   takes the lease.
+   the rule is one GPU job at a time: check that the card and the queue are idle, and never hold the card
+   across a wait for a person (§ 3 of
+   [.agents/conventions/common/local-cpu-budget.md](conventions/common/local-cpu-budget.md)).
+   This process is usually the SERVER side of that story, but a test or script that drives it is a GPU job too.
 4. **`/health` tells the truth**: wedge state, loaded engines, real limits (`max_body_bytes`,
    `loaded_max_batch`), build provenance hashes. A new failure mode worth seeing gets a field there,
    never only a log line.

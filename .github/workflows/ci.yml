@@ -89,7 +89,7 @@ jobs:
   # The six routes over the wire, against a running binary: routing, the JSON extractor's refusals,
   # the batch caps and the body limit — which is a LAYER, so nothing below the router can prove one is
   # applied. Runs the CPU flavour on ubuntu and never asks for an inference: an engine build takes the
-  # GPU, and gpu-lease.md says a tool claims the card through a lease or not at all.
+  # GPU, and local-cpu-budget.md § 3 says one GPU job runs at a time.
   contract:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -157,11 +157,19 @@ jobs:
 
       # Every submodule pin must equal its remote's tip — "a rule change and the pin bumps are one
       # task" is a check now, not a habit (see .agents/conventions/README.md, Editing discipline).
-      # This repo felt the drift first-hand: it was two commits behind and missing gpu-lease.md,
+      # This repo felt the drift first-hand: it was two commits behind and missing a rule file,
       # despite BEING the GPU. Last of the four consumers to gain the step, only because this file
       # was in another session's hands on the day the other three got it.
+      #
+      # A pull request only WARNS about a lagging pin (a Dependabot bump PR is usually on its way);
+      # a push to main stays strict, and so does the weekly conventions-pin-schedule workflow.
       - name: Pin check
+        if: github.event_name != 'pull_request'
         run: node .agents/conventions/tools/pin-check.mjs
+
+      - name: Pin check
+        if: github.event_name == 'pull_request'
+        run: node .agents/conventions/tools/pin-check.mjs --warn
 
       # The Claude host adapter is present, wired and byte-identical to the family's reference: a session
       # whose SessionStart hook is missing starts without this repository's rules (story 3.R of the
