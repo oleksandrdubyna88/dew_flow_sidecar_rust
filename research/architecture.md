@@ -301,8 +301,11 @@ Claude Code gets its rules through the **adapter** in `.claude/`: five hook file
 - `subagent-model.mjs` (PreToolUse on Agent/Task) refuses a subagent launch without a model alias.
 
 The hooks are the conventions repository's code, and its own tests cover them. CI's plans job runs `adapter-check`,
-which fails when a copy drifts or a registration is missing, and `pin-check`, which fails when the pin lags `release`.
-A pin bump recopies the hooks.
+which fails when a copy drifts or a registration is missing, and `pin-check`, which fails when the pin lags `release`
+(on a pull request it only warns; a push to `main` and the weekly `conventions-pin-schedule` workflow stay strict).
+A pin bump recopies the hooks. Dependabot's `gitsubmodule` entry opens the bump pull request when `release` moves, and
+`conventions-autobump.yml` enables auto-merge for it when the shared guard (`pin-bump-guard.mjs`) and the required
+checks agree; the guard allows only a forward move of the mount to the `release` tip.
 
 ## Modules
 
