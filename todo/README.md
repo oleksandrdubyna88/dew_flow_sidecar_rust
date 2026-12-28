@@ -1,13 +1,7 @@
 # todo/
 
-Plans for work that is **not finished**. Documentation of the system as it *is* belongs in `research/`.
-
-The test is one question: **is someone still supposed to build this?** If yes it lives here; once it ships,
-the plan moves to `research/` with its status changed to `IMPLEMENTED <date>` and its deviations recorded.
-
-Every plan starts with a status line on line 2–3 and carries: the symptom or goal before any solution,
-references to real code as `file.rs:line` (verified, not guessed), a build order, a test plan, and a
-Definition of Done.
+Closed: tasks are tracked as GitHub issues of this repository, and no new plan or todo file is added here.
+Documentation of the system as it *is* belongs in `research/`.
 
 ## Currently open
 

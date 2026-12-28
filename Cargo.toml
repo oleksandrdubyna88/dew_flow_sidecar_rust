@@ -100,11 +100,11 @@ migraphx = ["ort/migraphx", "ort/load-dynamic", "dep:libloading"]
 [dev-dependencies]
 tower = { version = "0.5", features = ["util"] }
 # The owner-record grammar of `src/test_scratch.rs` is ONE anchored pattern (`\A..\z`, digits `[0-9]`, the host class
-# of the family's whitespace) and the guard test reads source text with the same crate. Already in the lock at 1.13.1
+# of the family's whitespace). Already in the lock at 1.13.1
 # through the dependency tree: this adds an edge, not a package.
 regex = "1"
 
-# `src/test_scratch.rs` (the test-only scratch-folder helper, `common/test-leftovers.md`) asks Windows who owns a
+# `src/test_scratch.rs` (the test-only scratch-folder helper) asks Windows who owns a
 # file, which process lives, and what the caller's SID is — read through the same `windows` crate the product links for
 # DXGI, so the lock gains only features, never a package. A `[target.'cfg(windows)'.dev-dependencies]` entry keeps
 # these features out of a release build (resolver 2 does not unify dev-dependency features into it).

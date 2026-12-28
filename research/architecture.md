@@ -280,31 +280,17 @@ was one 4 744-line `main.rs`, and no longer true after the 2026-08-16 split rewr
 then the drift had also spread from "790 lines of main.rs" to 233 hunks across 19 files. It was applied as
 its own mechanical commit, exactly as the deferral asked.
 
-A third job checks the plan lifecycle from the shared rules submodule.
+A `contract` job starts the CPU binary and runs the `.http` suite against it (`npm test --prefix http`); the
+`plans` job runs the branch protection selftest (the name is what branch protection requires).
 
-### Agent instructions (the shared rules and the Claude adapter)
+### Agent instructions
 
-The family's shared rules are the `dew_flow_conventions` submodule at `.agents/conventions`, pinned at its
-`release`. They are read through its resolver (`.agents/conventions/tools/rules.mjs`), as `AGENTS.md` and
-`.agents/conventions/ENTRY.md` say. This repository's own instructions are `.agents/PROJECT.md`, and the root
-`CLAUDE.md` is only `@AGENTS.md`. The mount moved there from `.claude/rules/shared` on 2026-11-10 (story 3.R of the
-conventions rollout plan). The test-leftovers guard skips `.agents/conventions/` as it skipped `.claude/`, and the
-CPU-budget test reads the documented cargo lines from `.agents/PROJECT.md` and `README.md`.
-
-Claude Code gets its rules through the **adapter** in `.claude/`: five hook files, byte-identical to the release's
-`settings/hooks`, registered in `.claude/settings.json`, whose permissions are the family template's.
-- `load-instructions.mjs` (SessionStart) puts the resolver's every-task rules into the session, or says
-  INCOMPLETE, with the restore commands, when the mount is missing.
-- `ensure-user-guard.mjs` (SessionStart) installs the user-level subagent-model guard into `~/.claude`.
-- `build-flags.mjs` (PreToolUse on Bash/PowerShell) refuses a .NET build without the worker-pool limit; this
-  repository has no .NET, so it does not change anything here.
-- `subagent-model.mjs` (PreToolUse on Agent/Task) refuses a subagent launch without a model alias.
-
-The hooks are the conventions repository's code, and its own tests cover them. CI's plans job runs `adapter-check`,
-which fails when a copy drifts or a registration is missing, and `pin-check`, which fails when the pin lags `release`
-(on a pull request it only warns; a push to `main` and the weekly `conventions-pin-schedule` workflow stay strict).
-A pin bump recopies the hooks. Dependabot's `gitsubmodule` entry opens the bump pull request when `release` moves;
-the pull request is merged by a person until an automatic merge workflow is installed here.
+The root `CLAUDE.md` is only `@AGENTS.md`, and `AGENTS.md` points at `.agents/PROJECT.md`, this repository's own
+instructions. Tasks are GitHub issues of this repository. `.claude/settings.json` holds the permissions and two
+`PreToolUse` hooks, both self-contained files under `.claude/hooks/`:
+- `build-flags.mjs` (Bash/PowerShell) refuses a .NET build without the worker-pool limit; this repository has no
+  .NET, so it does not change anything here.
+- `subagent-model.mjs` (Agent/Task) refuses a subagent launch without a model alias.
 
 ## Modules
 
@@ -330,12 +316,9 @@ the pull request is merged by a person until an automatic merge workflow is inst
 - **No queue-depth signal.** Concurrency is implicit in mutex contention, and `/health` deliberately
   uses `try_lock` so it never queues behind model work — which also means it cannot report the depth.
   `in_flight[]` names what *holds* each engine, which is a different question from how many wait.
-- **No integration test suite** — testing is inline `#[cfg(test)]` beside what each module tests
-  (247 test attributes: 149 inline in the other modules, 47 in `src/test_scratch/` — 9 of them Windows-only and one an
-  `#[ignore]`d child process the others start — and 51 in `tests/`: 2 in `local_cpu_budget.rs` and 49 in the
-  leftovers guard), with shared fixtures in `src/testing.rs`. Every folder a test creates is a `TestScratch` from
-  `src/test_scratch.rs`; `tests/test_leftovers.rs` is the repository-text test that keeps it so (no `std::env::temp_dir()`
-  and no hand-built temp path outside the helper), and reads the mounted shared rules, so `build-test` fetches them.
+- **No integration test suite** — testing is inline `#[cfg(test)]` beside what each module tests, with shared
+  fixtures in `src/testing.rs`; the wire is exercised by the `.http` suite in `http/`. Every folder a test creates is
+  a `TestScratch` from `src/test_scratch.rs`.
 - **No published release artefact yet.** `.github/workflows/release.yml` builds, tests and packages the
   CPU flavour for Windows and Linux on a `v*` tag — with LICENSE, NOTICE, THIRD-PARTY-NOTICES.md and
   build-recipes.json inside every archive — and no tag has been cut, so nothing has been published. Only

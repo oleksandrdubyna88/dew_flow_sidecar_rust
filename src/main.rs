@@ -89,7 +89,7 @@ pub(crate) async fn main() {
     let filter = tracing_subscriber::EnvFilter::try_from_default_env()
         .unwrap_or_else(|_| "info,ort=warn".into());
     // A folder per DAY and a file per RUN, matching every .NET host in this product family
-    // (.claude/rules/common/logging-serilog.md). Appending every run into one file was the previous shape,
+    // (see `log_segments.rs`). Appending every run into one file was the previous shape,
     // and the question actually asked is almost always "what did THAT run do" — with two sidecars on one
     // machine and several restarts a day, one appended file makes that question unanswerable.
     // The device id stays in the name: two sidecars started in the same second differ only by their card.

@@ -106,4 +106,5 @@ knowledge_base:
     enabled: true
     filePatterns:
       - "CLAUDE.md"
-      - ".claude/rules/**/*.md"
+      - "AGENTS.md"
+      - ".agents/PROJECT.md"

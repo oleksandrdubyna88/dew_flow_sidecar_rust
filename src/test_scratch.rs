@@ -1,11 +1,10 @@
 //! Every folder a test of this crate creates comes from here, and every one of them is owned.
 //!
 //! What it owns. A `TestScratch` is a folder named with the shared prefix, the caller's owner token, this
-//! repository's token, a `<what>` the test chooses and a random id (`common/test-leftovers.md` §1), claimed by a
-//! sibling `<folder>.owner` that carries the run's record (§3), removed by its `Drop`, and — when the run was killed
-//! and `Drop` never ran — collected by the next run of the same OS user (§4). The shared rule is the contract; this
-//! file is its Rust encoding, and `tools/lib/owned.mjs` and `leftovers-sweep.mjs` in the mounted rules are its
-//! reference.
+//! repository's token, a `<what>` the test chooses and a random id, claimed by a
+//! sibling `<folder>.owner` that carries the run's record, removed by its `Drop`, and — when the run was killed
+//! and `Drop` never ran — collected by the next run of the same OS user. This file is the contract; the owner
+//! vectors in `test_scratch/tests/owner-vectors.json` hold its grammar and liveness order.
 //!
 //! Why the claim goes FIRST. Between "the folder exists" and "the folder says whose it is" a kill leaves a folder
 //! nobody can judge. So the claim is written before the folder, exclusively; the value that will clean up exists in
@@ -62,10 +61,6 @@ pub(crate) use sweep::*;
 
 pub(crate) const PREFIX: &str = "testsToDelete-";
 pub(crate) const REPO_TOKEN: &str = "sidecar";
-// Read by the guard (`tests/test_leftovers.rs`, S4) as TEXT of this file, never by code: it is the token's row in the
-// mounted rule's `## Tokens` table, `repository` column, which the guard compares this constant against.
-#[allow(dead_code)]
-pub(crate) const REPO_ROW: &str = "the embedding sidecar";
 pub(crate) const MAX_NAME: usize = 63;
 pub(crate) const ID_LENGTH: usize = 6;
 pub(crate) const START_TOLERANCE_S: u64 = 2;

@@ -90,7 +90,7 @@ fn day_folder_start(name: &str) -> Option<u64> {
 ///
 /// So a run starting at 15:00 writes `logs/2026-08-16/bge-sidecar-device0-15-00-00-1234.log` and continues
 /// in `logs/2026-08-17/bge-sidecar-device0-00-00-00-1234.log`. Same pid and same device id, so it is still
-/// one run — which is what keeps this from being a rolling-by-day sink, the thing the family rule forbids:
+/// one run — which is what keeps this from being a rolling-by-day sink, the thing this logging refuses:
 /// rolling by day merges DIFFERENT runs into one file, and these two belong to ONE.
 ///
 /// The boundary is the clock rather than twenty-four hours of elapsed time. Elapsed-time segments drift a
@@ -98,8 +98,7 @@ fn day_folder_start(name: &str) -> Option<u64> {
 /// sidecar with a .NET host becomes arithmetic — which is the one thing the shared UTC rule exists to
 /// prevent.
 ///
-/// Matches `DailyRunFileSink` in the .NET repositories; the contract is
-/// `.agents/conventions/common/logging-serilog.md`.
+/// Matches `DailyRunFileSink` in the .NET repositories.
 pub(crate) struct DaySegments {
     dir_root: String,
     /// Everything between the day folder and the timestamp — `bge-sidecar-device0`.

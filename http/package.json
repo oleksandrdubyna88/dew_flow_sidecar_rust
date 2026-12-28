@@ -7,6 +7,9 @@
   "engines": {
     "node": ">=20"
   },
+  "scripts": {
+    "test": "httpyac send \"**/*.http\" --all --env local --output none --output-failed short"
+  },
   "devDependencies": {
     "httpyac": "6.16.7"
   },

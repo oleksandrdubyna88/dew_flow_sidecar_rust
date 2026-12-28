@@ -1,7 +1,5 @@
 # Post-deploy checks — bge-sidecar
 
-Per [`.agents/conventions/common/release-deploy.md`](.agents/conventions/common/release-deploy.md) (§ Post-deploy checks).
-
 Nothing is deployed anywhere: this binary is **built and installed**, and the host that speaks to it
 spawns or connects to whatever is on the machine. So "prod" is the sidecar an operator actually has
 running, and this list is run at every release against it — the rule's second row, the one people skip.
@@ -26,9 +24,8 @@ Last verified: 2026-09-03 · http://127.0.0.1:5399 (a local run of `target/relea
 Item 3 asserts the binary was **compiled** with something other than CPU — that is what `/health`
 can answer before any model is loaded. Whether the accelerated provider actually *initialises* is
 `provider_ready` / `active_provider`, and both stay null until the first inference builds an engine.
-Asserting them here would mean taking the GPU from a checklist; the shared rule is one GPU job at a time
-(§ 3 of [`local-cpu-budget.md`](.agents/conventions/common/local-cpu-budget.md)), and a checklist
-that anyone may run must not hold the card. So the
+Asserting them here would mean taking the GPU from a checklist; the rule here is one GPU job at a time,
+and a checklist that anyone may run must not hold the card. So the
 honest split: the checklist proves the build can, the first real pass proves it did — and the pass
 already logs which provider it got.
 
@@ -36,8 +33,11 @@ already logs which provider it got.
 
 ```bash
 export EXPECTED_EXE_SHA256=$(sha256sum target/release/bge-sidecar.exe | cut -d' ' -f1)
-node .agents/conventions/tools/post-deploy-check.mjs --target http://127.0.0.1:5320
+export TARGET=http://127.0.0.1:5320
 ```
+
+Then run the command of every `auto` row in the same shell: exit code `0` is a pass, anything else is a
+failure. Check the `manual` row by hand.
 
 Item 2 fails without that variable, deliberately: a check that cannot say **which** build you meant
 can only confirm that *a* sidecar is running.
