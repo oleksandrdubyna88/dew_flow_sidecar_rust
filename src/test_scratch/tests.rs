@@ -2,7 +2,7 @@
 //!
 //! Every scenario that counts or lists entries does so in a PRIVATE parent made with `new_in`, because eight test
 //! threads create scratches in the temp root at once. A legacy or foreign name a scenario needs is built at run time
-//! from `PREFIX` and pieces, never spelled whole: S4's guard reads this file too.
+//! from `PREFIX` and pieces, never spelled whole.
 
 use super::*;
 use std::panic::{catch_unwind, AssertUnwindSafe};

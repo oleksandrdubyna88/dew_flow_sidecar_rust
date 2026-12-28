@@ -3,8 +3,8 @@
 Documentation of the system **as it is** — plus the design records of plans that already shipped.
 
 The test is one question: **does this describe code that exists today?** If yes it lives here. Work
-still to be built lives in [`../todo/`](../todo/), and a plan moves across when it ships, with its
-status changed to `IMPLEMENTED <date>` and its **deviations recorded**.
+still to be built is tracked as GitHub issues of this repository. The plans kept here are the records of
+work that shipped, each with its status `IMPLEMENTED <date>` and its **deviations recorded**.
 
 The [README](../README.md) at the repository root is the operator's document — how to build each
 flavour, what the endpoints are, the VRAM arithmetic, the WSL/MIGraphX recipe. This folder holds the

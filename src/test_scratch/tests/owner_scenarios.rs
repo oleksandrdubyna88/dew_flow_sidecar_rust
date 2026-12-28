@@ -4,17 +4,9 @@ use super::*;
 
 // ---------- helpers ----------
 
-/// The conformance vectors of the mounted rule, read through the checkout. A missing file fails naming the cure.
+/// The conformance vectors of the owner token, the record and the liveness order, committed beside these tests.
 fn vectors() -> serde_json::Value {
-    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join(".agents/conventions/tools/fixtures/owner-vectors.json");
-    let text = std::fs::read_to_string(&path).unwrap_or_else(|e| {
-        panic!(
-            "the shared rules are not checked out ({}: {e}) — run: git submodule update --init .agents/conventions",
-            path.display()
-        )
-    });
-    serde_json::from_str(&text).expect("owner-vectors.json is JSON")
+    serde_json::from_str(include_str!("owner-vectors.json")).expect("owner-vectors.json is JSON")
 }
 
 fn rows(vectors: &serde_json::Value, section: &str) -> Vec<serde_json::Value> {

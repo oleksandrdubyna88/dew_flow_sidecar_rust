@@ -1,8 +1,7 @@
 # `http/` — the sidecar's contract suite
 
-One folder per route group, per
-[`.agents/conventions/common/http-contracts.md`](../.agents/conventions/common/http-contracts.md).
-The groups are the ones the source already uses.
+One folder per route group. The groups are the ones the source already uses. An endpoint ships with its
+`.http` request in the same commit.
 
 | Folder | Routes |
 |---|---|
@@ -12,7 +11,7 @@ The groups are the ones the source already uses.
 ## The one thing this suite will not do
 
 **It never runs a real inference.** A non-empty `/embed` or `/rerank` builds an engine on the GPU, and
-[`local-cpu-budget.md`](../.agents/conventions/common/local-cpu-budget.md) (§ 3) says one GPU job runs at a time,
+one GPU job runs at a time,
 and a suite that must be runnable by anyone, at any time, in CI, cannot take it. So the
 suite exercises routing, validation, the body limit, the batch caps and the refusals, and leaves the
 card alone.
@@ -27,12 +26,12 @@ and comes back in the shape a client can read.
 npm ci --prefix http                                  # once per machine
 
 PORT=5320 ./target/release/bge-sidecar &              # or cargo run --release
-node .agents/conventions/tools/http-run.mjs --env local --target http://127.0.0.1:5320
+npm test --prefix http                                # SIDECAR_BASE_URL overrides http://127.0.0.1:5320
 ```
 
 No configuration and no tokens: the sidecar binds loopback and is spoken to by one host on the same
-machine. The verdict is the exit code — `0` pass · `1` contract regression · `3` environment ·
-`4` configuration · `5` no valid report.
+machine. The verdict is httpyac's exit code: `0` is a pass; anything else is not (`10` a request errored, `20` an
+assertion failed).
 
 Two requests build large bodies in a pre-request script rather than carrying them in the file: a
 4097-text batch (the tokenize cap, refused with a message naming the number) and a 2.2 MiB body (the
