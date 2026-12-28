@@ -286,11 +286,9 @@ A `contract` job starts the CPU binary and runs the `.http` suite against it (`n
 ### Agent instructions
 
 The root `CLAUDE.md` is only `@AGENTS.md`, and `AGENTS.md` points at `.agents/PROJECT.md`, this repository's own
-instructions. Tasks are GitHub issues of this repository. `.claude/settings.json` holds the permissions and two
-`PreToolUse` hooks, both self-contained files under `.claude/hooks/`:
-- `build-flags.mjs` (Bash/PowerShell) refuses a .NET build without the worker-pool limit; this repository has no
-  .NET, so it does not change anything here.
-- `subagent-model.mjs` (Agent/Task) refuses a subagent launch without a model alias.
+instructions. Tasks are GitHub issues of this repository. `.claude/settings.json` holds the permissions and one
+`PreToolUse` hook, a self-contained file under `.claude/hooks/`: `build-flags.mjs` (Bash/PowerShell) refuses a
+.NET build without the worker-pool limit; this repository has no .NET, so it does not change anything here.
 
 ## Modules
 
