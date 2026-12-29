@@ -1,7 +1,5 @@
 # Claude Code — Project Rules for dew_flow_sidecar_rust
 
-These rules apply to all code in this repository and override Claude's defaults.
-
 ## Project Overview
 
 `bge-sidecar` is the family's inference engine: a single-binary Rust HTTP service over ONNX Runtime
@@ -9,9 +7,6 @@ serving BGE-M3 dense + learned-sparse embeddings, BGE-Reranker-v2-M3 rerank scor
 on the one local GPU. It has no database, no queue, and no knowledge of any .NET repo —
 `dew_flow_rag_qln` speaks to it over HTTP with DTOs defined independently on each side (`wire.rs`
 here), which is the deliberate shape of a cross-language boundary.
-
-**Read first:** [README.md](../README.md) (build flavors, the memory model, the wedge detector), then
-`research/` for the design records.
 
 ## Commands
 
@@ -41,8 +36,7 @@ CI on ubuntu only — see the workflow's own comment before "fixing" that.
 ## Repository-specific rules
 
 1. **Request paths never panic the process.** Inference runs on `spawn_blocking`; a `JoinError` is a
-   bug answered as 500 with the panic payload surfaced (`join_error_text`). Production `.expect()`
-   only with the invariant stated inline at the call site.
+   bug answered as 500 with the panic payload surfaced (`join_error_text`).
 2. **Locks refuse and heal.** `lock_or_refuse` + wedge policy on the engines (`/health` says
    `wedged`, new requests are refused, never queued behind a stuck forward pass); every recovery
    path calls `clear_poison()` AND logs — the silent `let Ok(..) = lock() else { return }` skip is
@@ -62,5 +56,4 @@ CI on ubuntu only — see the workflow's own comment before "fixing" that.
 
 - [ ] `cargo build --release --locked` and `cargo test --release --locked` green for the flavor(s)
       the change touches; the CPU leg too when the change is not EP-specific.
-- [ ] New behaviour has tests beside the code (`#[cfg(test)]`); a fix has a test watched failing.
 - [ ] The relevant `research/module_*.md` moved with the code.
